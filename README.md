@@ -1,131 +1,72 @@
-<h1 align="center"> Next Level Week #04 </h1>
+# nps-api
 
-<p align="center">🔍 Navegação dentro do Readme. </p>
+![TypeScript](https://img.shields.io/badge/TypeScript-4.x-3178C6?logo=typescript&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
+![TypeORM](https://img.shields.io/badge/TypeORM-0.2-FE0803?logo=typeorm&logoColor=white)
+![Jest](https://img.shields.io/badge/Jest-26-C21325?logo=jest&logoColor=white)
 
-<div align="center">
+Net Promoter Score (NPS) REST API built during [Rocketseat NLW #4](https://rocketseat.com.br)
+(February 2021): register users and surveys, email surveys to users, collect
+score answers through a link, and calculate the NPS per survey.
 
-  [![](https://img.shields.io/badge/-Sobre-5276f2)](#sobre-o-projeto)
-  [![](https://img.shields.io/badge/-Tecnologias-5276f2)](#techs)
-  [![](https://img.shields.io/badge/-Começando-5276f2)](#rodar-projeto)
-  [![](https://img.shields.io/badge/-Contribuir-5276f2)](#contribuir)
-  [![](https://img.shields.io/badge/-Social-5276f2)](#rede-social)
-  <!-- [![](https://img.shields.io/badge/-Licença-5276f2)](#license) -->
+## Features
 
-</div>
+- Users and surveys management
+- Survey delivery by email (Nodemailer with Handlebars template)
+- Answer collection via public GET link (`/answers/:value`)
+- NPS calculation per survey: promoters, passives, detractors and final score
+- Jest + Supertest integration tests with an isolated test database
 
-</br></br>
+## Tech stack
 
-<div align="left">
-  <h1 id="sobre-o-projeto"> ✅ Sobre o projeto </h1>
-  <p>
-    Projeto que será desenvolvido em 1 semana, que é uma aplicação de NPS(Net Promoter Score), tendo a funcionalidade de avaliar o desempenho de algo. </br>
-    Com o projeto, será aprendido diversos conceitos que agregarão na carreira, como organização, boas práticas e muito mais.
-  </p>
-</div>
+| Layer | Tools |
+|---|---|
+| Language | TypeScript |
+| HTTP | Express 4 |
+| ORM / DB | TypeORM 0.2 + SQLite |
+| Email | Nodemailer + Handlebars |
+| Testing | Jest 26, Supertest, cross-env |
 
-</br>
+## REST endpoints
 
-___
+| Method | Route | Purpose |
+|---|---|---|
+| POST | `/users` | Create user |
+| POST | `/surveys` | Create survey |
+| GET | `/surveys` | List surveys |
+| POST | `/sendmail` | Send survey by email |
+| GET | `/answers/:value` | Register score answer |
+| GET | `/nps/:survey_id` | Calculate NPS for a survey |
 
-<div align="left"> 
-  <h1 id="techs">🚀 Tecnologias Utilizadas </h1> 
-  <p>
-    Utilizei o VsCode para fazer os códigos em NodeJS e Typescript. 
-    </br>
-    O Insominia é para testar a api feita.
-  </p>
-  <div>
-    <p>
-      ➡
-      <a href="https://nodejs.org/en/"> NodeJS</a>
-    </p>
-    <p>
-      ➡
-      <a href="https://www.typescriptlang.org"> Typescript</a>
-    </p>
-    <p>
-      ➡
-      <a href="https://insomnia.rest"> Insominia</a>
-    </p>
-    <p>
-      ➡
-      <a href="https://code.visualstudio.com"> VsCode</a>
-    </p>
-  </div>
-</div> 
+## How to run
 
-</br>
+```bash
+# requirements: Node.js 14-16 era runtime (see legacy note)
+yarn install
 
-___
+# run migrations
+yarn typeorm migration:run
 
-<div align="left">
-  <h1 id="rodar-projeto">💻 Como rodar o projeto na sua máquina </h1>
-  <p>➡ Instalar o NodeJS na sua máquina. <p>
-  <p>➡ Se quiser utilizar o insominia, instale-o também e leia as documentações para entender como funciona o processo, senão, utilize outro software parecido, como postman.</p>
-  <p>➡ Ao instalar tudo necessário, abra uma pasta em seu editor de código e vá no cmd dele(no Vscode o nome é "terminal") ou abra o cmd da sua máquina, digite e execute: </p>
-  <p> 
+# start dev server on http://localhost:3333
+yarn dev
 
-    git clone https://github.com/Tiaguin061/Nps-nlw4
-  </p>
-  <p>➡ Entre na pasta do projeto(a que acabou de clonar), digite e execute: </p>
-  <p>
+# run tests (uses database.test.sqlite)
+yarn test
+```
 
-    yarn
-  </p>
-  <p>➡ Para ver os comandos disponíveis e dependências instaladas, vá no arquivo package.json. Por fim, para iniciar o servidor, vá em seu editor de código e vá no cmd dele(no Vscode o nome é "terminal") ou abra o cmd da sua máquina, digite e execute: </p>
-  <p>
+## Legacy note
 
-    yarn dev
-  </p>
-  <p>❤ Pronto, seu projeto está certinho para funcionar.</p>
-</div>
+Educational project from February 2021. Dependencies are pinned to that era
+(TypeScript 4.1, TypeORM 0.2, Node 14-16 runtimes); expect friction on
+current Node versions without upgrades. Estimated modernization effort if
+picked up later: small (half-day), bumping dependencies to current majors.
+No fixes are planned as part of this cleanup phase.
 
-</br>
+## License
 
-___
+[MIT](LICENSE)
 
-<div align="left">
-  <h1 id="contribuir">🔗 Como contribuir com o projeto</h1>
-  <div>
-    <p> 1° - Faça um Fork do repositório; </p>
-    <p> 2° - Clone o seu repositório; </p>
-    <p> 3° - Crie uma branch com a sua feature; </p>
-    <p> 4° - Faça um commit bem descritivo com suas mudanças; </p>
-    <p> 5° - Dê 'Push' a sua branch; </p>
-    <p> 6° - Ir em Pull Requests do projeto original e criar uma pull request com o seu commit; </p>
-    <p>
-     ➡ Caso tenha dúvidas sobre como criar um pull request, 
-      <a 
-        href="https://docs.github.com/pt/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request"> clique neste link.
-      </a>  
-    </p>
-  </div>
-</div>
+## Author
 
-</br>
-
-___
-
-<div align="left">
-  <h1 id="rede-social">📱 Minhas redes sociais</h1>
-  <p> Eu me chamo Tiago Gonçalves, abaixo deixo os links das minhas principais redes na qual participo.
-  </p>
-
-  [![](https://img.shields.io/badge/-Github-434140)](https://github.com/Tiaguin061)
-  [![](https://img.shields.io/badge/-Linkedin-3DC3C9)](https://www.linkedin.com/in/tiagogoncalves200428/)
-  [![](https://img.shields.io/badge/-Instagram-EA3C7A)](https://www.instagram.com/tiaguinho_gon1/?hl=pt-br)
-  [![](https://img.shields.io/badge/-Discord-5276f2)](https://discord.com/users/586186122611130368)
-
-</div>
-
-</br>
-
-___
-
-<!-- <div align="left">
-  <h1 id="license">✔ Licença</h1>
-  <p>  Este projeto está sobre Licença MIT, veja: 
-
-  [![](https://img.shields.io/badge/-✔Licença-3CEA5A)]()
-
-</div> -->
+Built by [Tiago Gonçalves de Castro](https://github.com/tiagogcastro)
+· [LinkedIn](https://www.linkedin.com/in/tiagogcastro)
